@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bluteksolutions.com/sitemap.xml
