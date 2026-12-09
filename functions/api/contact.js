@@ -55,12 +55,6 @@ const delivery = await fetch(env.CONTACT_WEBHOOK_URL, {
   },
   body: JSON.stringify({ name, email, message }),
 });   
-
-   const delivery = await fetch(env.CONTACT_WEBHOOK_URL, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name, email, message }),
-    });
     if (!delivery.ok) return json({ ok: false, message: "Message delivery failed. Please try again later." }, 502);
 
     return json({ ok: true, message: "Thanks. Your message was sent." });
