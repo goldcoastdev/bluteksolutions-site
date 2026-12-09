@@ -40,7 +40,23 @@ export async function onRequestPost({ request, env }) {
       return json({ ok: false, message: "Contact delivery is not configured yet." }, 503);
     }
 
-    const delivery = await fetch(env.CONTACT_WEBHOOK_URL, {
+    if (!env.MAILER_SHARED_SECRET) {
+  return json(
+    { ok: false, message: "Contact authentication is not configured." },
+    503,
+  );
+}
+
+const delivery = await fetch(env.CONTACT_WEBHOOK_URL, {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    authorization: `Bearer ${env.MAILER_SHARED_SECRET}`,
+  },
+  body: JSON.stringify({ name, email, message }),
+});   
+
+   const delivery = await fetch(env.CONTACT_WEBHOOK_URL, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ name, email, message }),
