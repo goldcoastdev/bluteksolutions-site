@@ -95,9 +95,14 @@ export default {
 			<p>${escapeHtml(message).replaceAll("\n", "<br>")}</p>
 		`;
 
+		if (!env.CONTACT_DESTINATION) {
+			console.error("CONTACT_DESTINATION is missing");
+			return json({ ok: false, message: "Message delivery failed." }, 503);
+		}
+
 		try {
 			const result = await env.EMAIL.send({
-				to: "info@bluteksolutions.com",
+				to: env.CONTACT_DESTINATION,
 				from: "website@bluteksolutions.com",
 				subject: `New website inquiry from ${name}`,
 				text,

@@ -114,7 +114,7 @@
           <div class="cf-turnstile" data-sitekey="0x4AAAAAAGnEMjg5ig6HqCNd" data-theme="light" data-size="flexible"></div>
           <button class="button button-primary" id="contact-submit" type="submit">Send message</button>
 <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
-          <p class="form-note">Protected by Cloudflare Turnstile. Your business email address is not exposed in page markup.</p>
+          <p class="form-note">Protected by Cloudflare Turnstile to reduce automated spam.</p>
         </form>
       </div>
     </section>
@@ -126,50 +126,6 @@
       <p>© <span id="year">2026</span> Blutek Solutions. All rights reserved.</p>
     </div>
   </footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-<script>
-  const contactForm = document.getElementById("contact-form");
-  const contactButton = document.getElementById("contact-submit");
-  const contactStatus = document.getElementById("contact-status");
-
-  contactForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    contactButton.disabled = true;
-    contactButton.textContent = "Sending...";
-    contactStatus.textContent = "";
-
-    try {
-      const response = await fetch(contactForm.action, {
-        method: "POST",
-        body: new FormData(contactForm),
-        headers: {
-          "Accept": "application/json"
-        }
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.ok) {
-        throw new Error(result.message || "Message could not be sent.");
-      }
-
-      contactStatus.textContent =
-        result.message || "Thanks. Your message was sent.";
-
-      contactForm.reset();
-
-      if (window.turnstile) {
-        window.turnstile.reset();
-      }
-    } catch (error) {
-      contactStatus.textContent =
-        error.message || "Message could not be sent. Please try again.";
-    } finally {
-      contactButton.disabled = false;
-      contactButton.textContent = "Send message";
-    }
-  });
-</script>
+  <script src="app.js" defer></script>
 </body>
 </html>

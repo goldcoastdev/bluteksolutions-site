@@ -12,11 +12,10 @@
                },
         "upload_source_maps": true,
         "send_email": [
-          {
-             "name": "EMAIL",
-             "destination_address": "info@bluteksolutions.com"
-          }
-          ],
+    {
+      "name": "EMAIL"
+    }
+  ],
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
