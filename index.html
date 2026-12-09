@@ -14,6 +14,7 @@
   <meta name="twitter:card" content="summary">
   <title>Blutek Solutions | Technology that moves ideas forward</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -92,10 +93,28 @@
           <h2 id="contact-title">Have a technology challenge worth solving?</h2>
           <p>Tell us what you are trying to accomplish. We can start with the problem and determine whether Blutek Solutions is the right fit.</p>
         </div>
-        <div class="contact-action">
-          <a class="button button-primary" href="mailto:hello@bluteksolutions.com?subject=Technology%20project%20inquiry">Email Blutek Solutions</a>
-          <p>Placeholder email. Replace with your confirmed business contact address before launch.</p>
-        </div>
+        <form class="contact-form" action="/api/contact" method="post">
+          <div class="field-row">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" autocomplete="name" maxlength="100" required>
+            </label>
+            <label>
+              <span>Your email</span>
+              <input type="email" name="email" autocomplete="email" maxlength="254" required>
+            </label>
+          </div>
+          <label>
+            <span>How can we help?</span>
+            <textarea name="message" rows="6" minlength="10" maxlength="4000" required></textarea>
+          </label>
+          <div class="honeypot" aria-hidden="true">
+            <label>Company website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY" data-theme="light" data-size="flexible"></div>
+          <button class="button button-primary" type="submit">Send message</button>
+          <p class="form-note">Protected by Cloudflare Turnstile. Your business email address is not exposed in page markup.</p>
+        </form>
       </div>
     </section>
   </main>
